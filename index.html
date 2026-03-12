@@ -75,4 +75,141 @@ line-height:1.6;
 </div>
 
 </body>
+</html><!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+padding:40px;
+}
+
+h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+.message{
+font-size:22px;
+max-width:700px;
+margin:auto;
+line-height:1.7;
+}
+
+.slider{
+margin-top:40px;
+}
+
+.slider img{
+width:80%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.footer{
+margin-top:30px;
+font-size:22px;
+}
+
+.heart{
+position:fixed;
+color:white;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday ❤️</h1>
+
+<p class="message">
+تولدت مبارک عزیزم 🎂  
+از وقتی وارد زندگیم شدی همه چیز قشنگ‌تر شده.  
+امیدوارم همیشه کنار هم خاطره‌های قشنگ بسازیم.  
+</p>
+
+<div class="slider">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<p class="footer">
+دوستت دارم ❤️
+</p>
+
+</div>
+
+<script>
+
+let images = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i = 0;
+
+setInterval(function(){
+
+i++;
+if(i >= images.length){
+i = 0;
+}
+
+document.getElementById("slide").src = images[i];
+
+},3000);
+
+
+function createHeart(){
+
+let heart = document.createElement("div");
+heart.classList.add("heart");
+
+heart.style.left = Math.random()*100 + "vw";
+heart.innerHTML="❤️";
+
+heart.style.fontSize = (10 + Math.random()*30) + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
 </html>
